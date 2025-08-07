@@ -332,6 +332,7 @@ export function getRagStarterCallout(): OpenTemplateElement {
 	};
 }
 
+// Callout without a divider
 export function getPreBuiltAgentsCallout(): ViewCreateElement {
 	return {
 		key: 'pre-built-agents',
@@ -349,7 +350,8 @@ export function getPreBuiltAgentsCallout(): ViewCreateElement {
 	};
 }
 
-export function getPreBuiltAgentsCalloutLink(): LinkCreateElement {
+// Callout with divider after it
+export function getPreBuiltAgentsCalloutWithDivider(): LinkCreateElement {
 	return {
 		key: 'pre-built-agents',
 		type: 'link',
@@ -396,24 +398,21 @@ export function getRootSearchCallouts(search: string, { isRagStarterCalloutVisib
 }
 
 export function getRootViewCallouts(
-	rootViewTitle: string,
+	rootViewTitle: string | undefined,
 	{ isPreBuiltAgentsCalloutVisible = false } = {},
 ) {
-	const title = rootViewTitle.toLowerCase();
 	const results: INodeCreateElement[] = [];
 
-	if (
-		isPreBuiltAgentsCalloutVisible &&
-		title.startsWith(AI_CATEGORY_LANGUAGE_MODELS.toLowerCase())
-	) {
-		results.push(getPreBuiltAgentsCalloutLink());
-	}
+	if (isPreBuiltAgentsCalloutVisible) {
+		const title = rootViewTitle?.toLowerCase();
 
-	if (
-		isPreBuiltAgentsCalloutVisible &&
-		[AI_CATEGORY_MEMORY, AI_CATEGORY_TOOLS].some((s) => title.startsWith(s.toLowerCase()))
-	) {
-		results.push(getPreBuiltAgentsCallout());
+		if (title === AI_CATEGORY_LANGUAGE_MODELS.toLowerCase()) {
+			results.push(getPreBuiltAgentsCalloutWithDivider());
+		}
+
+		if ([AI_CATEGORY_MEMORY, AI_CATEGORY_TOOLS].some((s) => title === s.toLowerCase())) {
+			results.push(getPreBuiltAgentsCallout());
+		}
 	}
 
 	return results;
