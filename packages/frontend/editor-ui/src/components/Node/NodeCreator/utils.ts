@@ -35,6 +35,7 @@ import * as changeCase from 'change-case';
 
 import { useSettingsStore } from '@/stores/settings.store';
 import { useNodeTypesStore } from '@/stores/nodeTypes.store';
+import { useCalloutHelpers } from '@/composables/useCalloutHelpers';
 import { SEND_AND_WAIT_OPERATION } from 'n8n-workflow';
 import type { NodeIconSource } from '../../../utils/nodeIcon';
 import type { CommunityNodeDetails, ViewStack } from './composables/useViewStacks';
@@ -397,21 +398,45 @@ export function getRootSearchCallouts(search: string, { isRagStarterCalloutVisib
 	return results;
 }
 
-export function getRootViewCallouts(
-	rootViewTitle: string | undefined,
-	{ isPreBuiltAgentsCalloutVisible = false } = {},
-) {
+const getPrebuiltAgentTemplateLink = (templateId: string): OpenTemplateElement | undefined => {
+	const calloutHelpers = useCalloutHelpers();
+	const templateLink = calloutHelpers
+		.getPreBuiltAgentNodeCreatorItems()
+		.find((template) => template.key === templateId);
+
+	if (templateLink?.properties) {
+		templateLink.properties.compact = true;
+	}
+
+	return templateLink;
+};
+
+export function getActiveViewCallouts(title: string | undefined) {
 	const results: INodeCreateElement[] = [];
+	const calloutHelpers = useCalloutHelpers();
 
-	if (isPreBuiltAgentsCalloutVisible) {
-		const title = rootViewTitle?.toLowerCase();
-
-		if (title === AI_CATEGORY_LANGUAGE_MODELS.toLowerCase()) {
+	if (calloutHelpers.isPreBuiltAgentsCalloutVisible && title) {
+		if (title === AI_CATEGORY_LANGUAGE_MODELS) {
 			results.push(getPreBuiltAgentsCalloutWithDivider());
-		}
-
-		if ([AI_CATEGORY_MEMORY, AI_CATEGORY_TOOLS].some((s) => title === s.toLowerCase())) {
+		} else if ([AI_CATEGORY_MEMORY, AI_CATEGORY_TOOLS].includes(title)) {
 			results.push(getPreBuiltAgentsCallout());
+		} else if (title === 'Google Calendar') {
+			const templateLink = getPrebuiltAgentTemplateLink(
+				'voice_assistant_agent_with_telegram_and_gcal',
+			);
+			if (templateLink) {
+				results.push(templateLink);
+			}
+		} else if (title === 'Google Drive') {
+			const templateLink = getPrebuiltAgentTemplateLink('knowledge_store_agent_with_google_drive');
+			if (templateLink) {
+				results.push(templateLink);
+			}
+		} else if (title === 'Google Sheets') {
+			const templateLink = getPrebuiltAgentTemplateLink('task_management_agent_with_google_sheets');
+			if (templateLink) {
+				results.push(templateLink);
+			}
 		}
 	}
 

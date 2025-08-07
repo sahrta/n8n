@@ -28,7 +28,7 @@ import {
 	prepareCommunityNodeDetailsViewStack,
 	transformNodeType,
 	getRootSearchCallouts,
-	getRootViewCallouts,
+	getActiveViewCallouts,
 	shouldShowCommunityNodeDetails,
 	getHumanInTheLoopActions,
 } from '../utils';
@@ -275,9 +275,7 @@ const globalCallouts = computed<INodeCreateElement[]>(() => [
 	...getRootSearchCallouts(activeViewStack.value.search ?? '', {
 		isRagStarterCalloutVisible: calloutHelpers.isRagStarterCalloutVisible.value,
 	}),
-	...getRootViewCallouts(activeViewStack.value.title, {
-		isPreBuiltAgentsCalloutVisible: calloutHelpers.isPreBuiltAgentsCalloutVisible.value,
-	}),
+	...getActiveViewCallouts(activeViewStack.value.title),
 ]);
 
 function arrowLeft() {

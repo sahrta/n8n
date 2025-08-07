@@ -719,6 +719,7 @@ export interface OpenTemplateItemProps {
 	nodes?: INodeTypeDescription[];
 	icon?: string;
 	tag?: NodeCreatorTag;
+	compact?: boolean;
 }
 
 export interface ActionTypeDescription extends SimplifiedNodeType {

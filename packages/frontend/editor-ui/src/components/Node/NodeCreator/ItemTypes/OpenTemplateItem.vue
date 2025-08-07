@@ -10,7 +10,7 @@ defineProps<Props>();
 
 <template>
 	<N8nNodeCreatorNode
-		:class="$style.creatorOpenTemplate"
+		:class="{ [$style.creatorOpenTemplate]: true, [$style.compact]: openTemplate.compact }"
 		:title="openTemplate.title"
 		:description="openTemplate.description"
 		:tag="openTemplate.tag"
@@ -44,5 +44,11 @@ defineProps<Props>();
 	--action-arrow-color: var(--color-text-light);
 	margin-left: var(--spacing-s);
 	margin-right: var(--spacing-xs);
+	padding-bottom: var(--spacing-xs);
+	margin-bottom: var(--spacing-xs);
+}
+.compact {
+	margin-left: 0;
+	padding-right: 0;
 }
 </style>
