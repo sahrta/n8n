@@ -8,9 +8,6 @@ import { mockedStore } from '@/__tests__/utils';
 import { waitFor } from '@testing-library/dom';
 import { reactive } from 'vue';
 
-const eventBus = createEventBus();
-
-// Mock Vue Router to eliminate injection warnings
 const mockRoute = reactive({
 	params: {},
 	query: {},
@@ -23,6 +20,7 @@ vi.mock('vue-router', () => ({
 	useRouter: () => ({
 		push: vi.fn(),
 		replace: vi.fn(),
+		back: vi.fn(),
 		go: vi.fn(),
 	}),
 	RouterLink: {
@@ -41,10 +39,21 @@ vi.mock('@/composables/useToast', () => ({
 	}),
 }));
 
+vi.mock('@/composables/useLoadingService', () => ({
+	useLoadingService: () => ({
+		startLoading: vi.fn(),
+		stopLoading: vi.fn(),
+		setLoadingText: vi.fn(),
+	}),
+}));
+
+const eventBus = createEventBus();
+
 const DynamicScrollerStub = {
 	props: {
 		items: Array,
 		minItemSize: Number,
+		itemClass: String,
 		class: String,
 		style: [String, Object],
 	},
@@ -68,6 +77,10 @@ const DynamicScrollerItemStub = {
 const renderModal = createComponentRenderer(SourceControlPullModalEe, {
 	global: {
 		stubs: {
+			'router-link': {
+				template: '<a><slot /></a>',
+				props: ['to'],
+			},
 			DynamicScroller: DynamicScrollerStub,
 			DynamicScrollerItem: DynamicScrollerItemStub,
 			Modal: {
@@ -114,20 +127,27 @@ const sampleFiles = [
 	},
 ];
 
-describe('SourceControlPushModal', () => {
+describe('SourceControlPullModal', () => {
 	let sourceControlStore: ReturnType<typeof mockedStore<typeof useSourceControlStore>>;
+	let pinia: ReturnType<typeof createTestingPinia>;
 
 	beforeEach(() => {
-		createTestingPinia();
+		vi.clearAllMocks();
+
+		// Setup store with default mock to prevent automatic data loading
+		pinia = createTestingPinia();
 		sourceControlStore = mockedStore(useSourceControlStore);
+		sourceControlStore.getAggregatedStatus = vi.fn().mockResolvedValue([]);
+		sourceControlStore.pullWorkfolder = vi.fn().mockResolvedValue([]);
 	});
 
 	it('mounts', () => {
 		const { getByText } = renderModal({
+			pinia,
 			props: {
 				data: {
 					eventBus,
-					status: [],
+					status: [], // Provide initial status to prevent auto-loading
 				},
 			},
 		});
@@ -136,6 +156,7 @@ describe('SourceControlPushModal', () => {
 
 	it('should renders the changes', () => {
 		const { getAllByTestId } = renderModal({
+			pinia,
 			props: {
 				data: {
 					eventBus,
@@ -149,7 +170,9 @@ describe('SourceControlPushModal', () => {
 	});
 
 	it('should force pull', async () => {
+		// Use the existing store instance from beforeEach
 		const { getByTestId } = renderModal({
+			pinia,
 			props: {
 				data: {
 					eventBus,
@@ -170,6 +193,7 @@ describe('SourceControlPushModal', () => {
 		};
 
 		const { container } = renderModal({
+			pinia,
 			props: {
 				data: {
 					eventBus,
@@ -190,6 +214,7 @@ describe('SourceControlPushModal', () => {
 		};
 
 		const { container } = renderModal({
+			pinia,
 			props: {
 				data: {
 					eventBus,
@@ -211,6 +236,7 @@ describe('SourceControlPushModal', () => {
 		};
 
 		const { container } = renderModal({
+			pinia,
 			props: {
 				data: {
 					eventBus,
@@ -230,6 +256,7 @@ describe('SourceControlPushModal', () => {
 
 	it('should render badges and actions in separate container', () => {
 		const { getAllByTestId } = renderModal({
+			pinia,
 			props: {
 				data: {
 					eventBus,
@@ -253,6 +280,7 @@ describe('SourceControlPushModal', () => {
 
 	it('should apply proper spacing and alignment styles', () => {
 		const { container, getAllByTestId } = renderModal({
+			pinia,
 			props: {
 				data: {
 					eventBus,
