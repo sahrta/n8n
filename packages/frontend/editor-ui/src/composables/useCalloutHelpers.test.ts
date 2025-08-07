@@ -62,15 +62,15 @@ describe('useCalloutHelpers()', () => {
 		vi.clearAllMocks();
 	});
 
-	describe('openRagStarterTemplate()', () => {
-		it('opens the RAG starter template successfully', () => {
+	describe('openSampleWorkflowTemplate()', () => {
+		it('opens the RAG starter workflow template successfully', () => {
 			vi.spyOn(window, 'open').mockImplementation(() => null);
 			mocks.resolve.mockReturnValue({ href: 'n8n.io' });
 
-			const { openRagStarterTemplate } = useCalloutHelpers();
+			const { openSampleWorkflowTemplate } = useCalloutHelpers();
 			const nodeType = 'testNode';
 
-			openRagStarterTemplate('testNode');
+			openSampleWorkflowTemplate('rag-starter-template', 'testNode');
 
 			expect(window.open).toHaveBeenCalledWith('n8n.io', '_blank');
 			expect(mocks.track).toHaveBeenCalledWith('User clicked on RAG callout', {

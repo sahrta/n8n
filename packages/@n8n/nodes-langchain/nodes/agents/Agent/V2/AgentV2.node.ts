@@ -47,7 +47,7 @@ export class AgentV2 implements INodeType {
 					typeOptions: {
 						calloutAction: {
 							label: 'pre-built agents',
-							type: 'openPreBuiltAgents',
+							type: 'openPreBuiltAgentsCollection',
 						},
 					},
 					default: '',

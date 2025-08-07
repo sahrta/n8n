@@ -69,8 +69,9 @@ import type { BaseTextKey } from '@n8n/i18n';
 import camelCase from 'lodash/camelCase';
 import { useSettingsStore } from '@/stores/settings.store';
 import { useEvaluationStore } from '@/stores/evaluation.store.ee';
-import { useCalloutHelpers } from '@/composables/useCalloutHelpers';
 import { getAiTemplatesCallout, getPreBuiltAgentsCalloutWithDivider } from './utils';
+import { useCalloutHelpers } from '@/composables/useCalloutHelpers';
+
 export interface NodeViewItemSection {
 	key: string;
 	title: string;
@@ -170,8 +171,8 @@ export function AIView(_nodes: SimplifiedNodeType[]): NodeView {
 	const i18n = useI18n();
 	const nodeTypesStore = useNodeTypesStore();
 	const templatesStore = useTemplatesStore();
-	const { isPreBuiltAgentsCalloutVisible } = useCalloutHelpers();
 	const evaluationStore = useEvaluationStore();
+	const calloutHelpers = useCalloutHelpers();
 	const isEvaluationEnabled = evaluationStore.isEvaluationEnabled;
 
 	const evaluationNode = getEvaluationNode(nodeTypesStore, isEvaluationEnabled);
@@ -190,7 +191,7 @@ export function AIView(_nodes: SimplifiedNodeType[]): NodeView {
 	const aiTransformNode = nodeTypesStore.getNodeType(AI_TRANSFORM_NODE_TYPE);
 	const transformNode = askAiEnabled && aiTransformNode ? [getNodeView(aiTransformNode)] : [];
 
-	const callouts: NodeViewItem[] = !isPreBuiltAgentsCalloutVisible.value
+	const callouts: NodeViewItem[] = !calloutHelpers.isPreBuiltAgentsCalloutVisible.value
 		? [getAiTemplatesCallout(aiTemplatesURL)]
 		: [getPreBuiltAgentsCalloutWithDivider()];
 

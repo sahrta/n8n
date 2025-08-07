@@ -107,8 +107,8 @@ function getFilteredActions(
 }
 
 function onSelected(item: INodeCreateElement) {
-	if (item.key === 'pre-built-agents') {
-		void calloutHelpers.openPreBuiltAgentsTemplates();
+	if (item.key === 'pre-built-agents-collection') {
+		void calloutHelpers.openPreBuiltAgentsCollection();
 		return;
 	}
 
@@ -231,12 +231,7 @@ function onSelected(item: INodeCreateElement) {
 	}
 
 	if (item.type === 'openTemplate') {
-		if (item.properties.templateId === 'rag-starter-template') {
-			telemetry.track('User clicked on RAG callout', {
-				node_type: null,
-			});
-		}
-		calloutHelpers.openSampleWorkflowTemplateById(item.properties.templateId);
+		calloutHelpers.openSampleWorkflowTemplate(item.properties.templateId);
 	}
 }
 

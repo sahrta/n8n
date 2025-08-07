@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type {
-	CalloutActionType,
+	CalloutAction,
 	INodeParameters,
 	INodeProperties,
 	NodeParameterValueType,
@@ -89,8 +89,8 @@ const i18n = useI18n();
 const {
 	dismissCallout,
 	isCalloutDismissed,
-	openRagStarterTemplate,
-	openPreBuiltAgentsTemplates,
+	openPreBuiltAgentsCollection,
+	openSampleWorkflowTemplate,
 	isRagStarterCalloutVisible,
 	isPreBuiltAgentsCalloutVisible,
 } = useCalloutHelpers();
@@ -416,7 +416,7 @@ function isAgentDefaultCallout(parameter: INodeProperties): boolean {
 }
 
 function isPreBuiltAgentsCallout(parameter: INodeProperties): boolean {
-	return parameter.type === 'callout' && parameter.name === 'preBuiltAgentsCallout';
+	return parameter.type === 'callout' && parameter.name.startsWith('preBuiltAgentsCallout');
 }
 
 function isCalloutVisible(parameter: INodeProperties): boolean {
@@ -437,11 +437,16 @@ function isCalloutVisible(parameter: INodeProperties): boolean {
 	return true;
 }
 
-function onCalloutAction(action: CalloutActionType) {
-	if (action === 'openRagStarterTemplate') {
-		openRagStarterTemplate(activeNode.value?.type);
-	} else if (action === 'openPreBuiltAgents') {
-		void openPreBuiltAgentsTemplates(true);
+function onCalloutAction(action: CalloutAction) {
+	switch (action.type) {
+		case 'openPreBuiltAgentsCollection':
+			void openPreBuiltAgentsCollection({ resetStacks: true });
+			break;
+		case 'openSampleWorkflowTemplate':
+			void openSampleWorkflowTemplate(action.templateId, activeNode.value?.type);
+			break;
+		default:
+			break;
 	}
 }
 
@@ -523,7 +528,7 @@ async function onCalloutDismiss(parameter: INodeProperties) {
 								size="small"
 								:bold="true"
 								:underline="true"
-								@click="onCalloutAction(parameter.typeOptions.calloutAction.type)"
+								@click="onCalloutAction(parameter.typeOptions.calloutAction)"
 							>
 								{{ parameter.typeOptions.calloutAction.label }}
 							</N8nLink>

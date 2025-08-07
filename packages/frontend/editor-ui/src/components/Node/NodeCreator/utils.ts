@@ -335,7 +335,7 @@ export function getRagStarterCallout(): OpenTemplateElement {
 // Callout without a divider
 export function getPreBuiltAgentsCallout(): ViewCreateElement {
 	return {
-		key: 'pre-built-agents',
+		key: 'pre-built-agents-collection',
 		type: 'view',
 		properties: {
 			title: i18n.baseText('nodeCreator.preBuiltAgents.title'),
@@ -353,10 +353,10 @@ export function getPreBuiltAgentsCallout(): ViewCreateElement {
 // Callout with divider after it
 export function getPreBuiltAgentsCalloutWithDivider(): LinkCreateElement {
 	return {
-		key: 'pre-built-agents',
+		key: 'pre-built-agents-collection',
 		type: 'link',
 		properties: {
-			key: 'pre-built-agents',
+			key: 'pre-built-agents-collection',
 			url: '',
 			title: i18n.baseText('nodeCreator.preBuiltAgents.title'),
 			icon: 'box',

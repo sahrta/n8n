@@ -38,22 +38,6 @@ export function useCalloutHelpers() {
 	const nodeTypesStore = useNodeTypesStore();
 	const i18n = useI18n();
 
-	const openRagStarterTemplate = (nodeType?: string) => {
-		telemetry.track('User clicked on RAG callout', {
-			node_type: nodeType ?? null,
-		});
-
-		const template = getRagStarterWorkflowJson();
-
-		const { href } = router.resolve({
-			name: VIEWS.TEMPLATE_IMPORT,
-			params: { id: template.meta.templateId },
-			query: { fromJson: 'true', parentFolderId: route.params.folderId },
-		});
-
-		window.open(href, '_blank');
-	};
-
 	const isRagStarterCalloutVisible = computed(() => {
 		const template = getRagStarterWorkflowJson();
 
@@ -91,7 +75,7 @@ export function useCalloutHelpers() {
 		});
 	};
 
-	const openPreBuiltAgentsTemplates = async (resetStacks: boolean = false) => {
+	const openPreBuiltAgentsCollection = async (options: { resetStacks?: boolean } = {}) => {
 		const items: INodeCreateElement[] = getPreBuiltAgentNodeCreatorItems();
 
 		ndvStore.setActiveNodeName(null);
@@ -117,11 +101,17 @@ export function useCalloutHelpers() {
 				mode: 'nodes',
 				hideActions: false,
 			},
-			{ resetStacks },
+			{ resetStacks: options.resetStacks ?? false },
 		);
 	};
 
-	const openSampleWorkflowTemplateById = (templateId: string) => {
+	const openSampleWorkflowTemplate = (templateId: string, nodeType?: string) => {
+		if (templateId === 'rag-starter-template') {
+			telemetry.track('User clicked on RAG callout', {
+				node_type: nodeType ?? null,
+			});
+		}
+
 		const template = getSampleWorkflowByTemplateId(templateId);
 		if (!template) {
 			return;
@@ -143,20 +133,6 @@ export function useCalloutHelpers() {
 	});
 
 	const isPreBuiltAgentsCalloutVisible = computed(() => {
-		const templates = getPrebuiltAgents();
-		const templateIds = templates.map((agent) => agent.template.meta.templateId);
-
-		const routeTemplateId = route.query.templateId;
-		const workflowObject = workflowsStore.workflowObject;
-		const workflow = workflowsStore.getWorkflowById(workflowObject.id);
-
-		const currentTemplateId = routeTemplateId ?? workflow?.meta?.templateId;
-
-		// Hide the callout if we're currently on one of the pre-built agent templates
-		if (currentTemplateId && templateIds.includes(currentTemplateId.toString())) {
-			return false;
-		}
-
 		return isPreBuiltAgentsExperimentEnabled.value;
 	});
 
@@ -176,10 +152,9 @@ export function useCalloutHelpers() {
 	};
 
 	return {
-		openRagStarterTemplate,
-		openPreBuiltAgentsTemplates,
+		openSampleWorkflowTemplate,
+		openPreBuiltAgentsCollection,
 		getPreBuiltAgentNodeCreatorItems,
-		openSampleWorkflowTemplateById,
 		isRagStarterCalloutVisible,
 		isPreBuiltAgentsCalloutVisible,
 		isCalloutDismissed,

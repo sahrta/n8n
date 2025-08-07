@@ -2,6 +2,7 @@ import type {
 	IDataObject,
 	IExecuteFunctions,
 	INodeExecutionData,
+	INodeProperties,
 	INodeType,
 	INodeTypeBaseDescription,
 	INodeTypeDescription,
@@ -35,6 +36,21 @@ import {
 	simplifyOutput,
 	unescapeSnippets,
 } from '../GenericFunctions';
+
+const preBuiltAgentsCallout: INodeProperties = {
+	// eslint-disable-next-line n8n-nodes-base/node-param-display-name-miscased
+	displayName: 'Manage your Gmail inbox using our pre-built',
+	name: 'preBuiltAgentsCalloutGmail',
+	type: 'callout',
+	typeOptions: {
+		calloutAction: {
+			label: 'Email triage agent',
+			type: 'openSampleWorkflowTemplate',
+			templateId: 'email_triage_agent_with_gmail',
+		},
+	},
+	default: '',
+};
 
 const versionDescription: INodeTypeDescription = {
 	displayName: 'Gmail',
@@ -72,6 +88,7 @@ const versionDescription: INodeTypeDescription = {
 	],
 	webhooks: sendAndWaitWebhooksDescription,
 	properties: [
+		preBuiltAgentsCallout,
 		{
 			displayName: 'Authentication',
 			name: 'authentication',

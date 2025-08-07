@@ -1332,12 +1332,22 @@ export type NodePropertyAction = {
 	target?: string;
 };
 
-export type CalloutActionType = 'openRagStarterTemplate' | 'openPreBuiltAgents';
+export type CalloutActionType = 'openPreBuiltAgentsCollection' | 'openSampleWorkflowTemplate';
 
-export interface CalloutAction {
-	type: CalloutActionType;
+export interface CalloutActionOpenPreBuiltAgentsCollection {
+	type: 'openPreBuiltAgentsCollection';
 	label: string;
 }
+
+export interface CalloutActionOpenSampleWorkflowTemplate {
+	type: 'openSampleWorkflowTemplate';
+	label: string;
+	templateId: string;
+}
+
+export type CalloutAction =
+	| CalloutActionOpenPreBuiltAgentsCollection
+	| CalloutActionOpenSampleWorkflowTemplate;
 
 export interface INodePropertyTypeOptions {
 	// Supported by: button
