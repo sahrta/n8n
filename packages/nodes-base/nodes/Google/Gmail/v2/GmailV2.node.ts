@@ -45,6 +45,7 @@ const preBuiltAgentsCallout: INodeProperties = {
 	typeOptions: {
 		calloutAction: {
 			label: 'Email triage agent',
+			icon: 'bot',
 			type: 'openSampleWorkflowTemplate',
 			templateId: 'email_triage_agent_with_gmail',
 		},

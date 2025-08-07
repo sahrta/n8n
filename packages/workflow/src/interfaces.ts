@@ -1332,16 +1332,18 @@ export type NodePropertyAction = {
 	target?: string;
 };
 
-export type CalloutActionType = 'openPreBuiltAgentsCollection' | 'openSampleWorkflowTemplate';
-
-export interface CalloutActionOpenPreBuiltAgentsCollection {
-	type: 'openPreBuiltAgentsCollection';
+export interface CalloutActionBase {
+	type: string;
 	label: string;
+	icon?: string;
 }
 
-export interface CalloutActionOpenSampleWorkflowTemplate {
+export interface CalloutActionOpenPreBuiltAgentsCollection extends CalloutActionBase {
+	type: 'openPreBuiltAgentsCollection';
+}
+
+export interface CalloutActionOpenSampleWorkflowTemplate extends CalloutActionBase {
 	type: 'openSampleWorkflowTemplate';
-	label: string;
 	templateId: string;
 }
 

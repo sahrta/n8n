@@ -47,6 +47,7 @@ import { storeToRefs } from 'pinia';
 import { useCalloutHelpers } from '@/composables/useCalloutHelpers';
 import { getParameterTypeOption } from '@/utils/nodeSettingsUtils';
 import { useWorkflowsStore } from '@/stores/workflows.store';
+import { IconName } from '@n8n/design-system/components/N8nIcon/icons';
 
 const LazyFixedCollectionParameter = defineAsyncComponent(
 	async () => await import('./FixedCollectionParameter.vue'),
@@ -512,6 +513,8 @@ async function onCalloutDismiss(parameter: INodeProperties) {
 			<template v-else-if="parameter.type === 'callout'">
 				<N8nCallout
 					v-if="isCalloutVisible(parameter)"
+					:icon="(parameter.typeOptions?.calloutAction?.icon as IconName) || 'info'"
+					icon-size="large"
 					:class="['parameter-item', parameter.typeOptions?.containerClass ?? '']"
 					theme="secondary"
 				>

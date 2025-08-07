@@ -31,6 +31,7 @@ const preBuiltAgentsCallout: INodeProperties = {
 	typeOptions: {
 		calloutAction: {
 			label: 'Task management agent.',
+			icon: 'bot',
 			type: 'openSampleWorkflowTemplate',
 			templateId: 'task_management_agent_with_google_sheets',
 		},

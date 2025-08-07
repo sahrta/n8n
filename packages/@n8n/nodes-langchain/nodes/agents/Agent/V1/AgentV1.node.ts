@@ -320,6 +320,7 @@ export class AgentV1 implements INodeType {
 					typeOptions: {
 						calloutAction: {
 							label: 'pre-built agents',
+							icon: 'bot',
 							type: 'openPreBuiltAgentsCollection',
 						},
 					},

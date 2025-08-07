@@ -10,6 +10,7 @@ const preBuiltAgentsCallout: INodeProperties = {
 	typeOptions: {
 		calloutAction: {
 			label: 'Joke agent',
+			icon: 'bot',
 			type: 'openSampleWorkflowTemplate',
 			templateId: 'joke_agent_with_http_tool',
 		},

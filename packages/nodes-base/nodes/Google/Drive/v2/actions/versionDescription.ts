@@ -15,6 +15,7 @@ const preBuiltAgentsCallout: INodeProperties = {
 	typeOptions: {
 		calloutAction: {
 			label: 'Knowledge store agent',
+			icon: 'bot',
 			type: 'openSampleWorkflowTemplate',
 			templateId: 'knowledge_store_agent_with_google_drive',
 		},

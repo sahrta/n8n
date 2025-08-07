@@ -40,6 +40,7 @@ const preBuiltAgentsCallout: INodeProperties = {
 	typeOptions: {
 		calloutAction: {
 			label: 'Voice assistant agent',
+			icon: 'bot',
 			type: 'openSampleWorkflowTemplate',
 			templateId: 'voice_assistant_agent_with_telegram_and_gcal',
 		},
